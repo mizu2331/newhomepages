@@ -2,54 +2,318 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>★　お茶のホームページ ★</title>
+  <title>☽ヤチヨ☾のお部屋</title>
   <style>
+    /* --- 全体の基本設定 --- */
     body {
-      background-color: #c0c0c0;
-      color: #000080;
-      font-family: "MS PGothic", "Hiragino Kaku Gothic ProN", sans-serif;
-      margin: 24px;
+      margin: 0;
+      padding: 0;
+      font-family: "MS PGothic", "ＭＳ Ｐゴシック", sans-serif;
+      color: #333333;
+      /* 水色の背景にチェック柄を再現 */
+      background-color: #cdeff5;
+      background-image: 
+        linear-gradient(45deg, rgba(255,255,255,0.4) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255,255,255,0.4) 25%, transparent 25%);
+      background-size: 40px 40px;
     }
-    .box {
-      background: #ffffff;
-      border: 3px ridge #ffffff;
-      padding: 16px;
-      max-width: 640px;
+
+    /* サイト全体を左右に分ける設定 */
+    .container {
+      display: flex;
+      min-height: 100vh;
     }
-    h1 {
-      background: #000080;
-      color: #ffff00;
-      padding: 6px 10px;
-      font-size: 20px;
-      margin-top: 0;
+
+    /* --- 左側のメニューエリア --- */
+    .sidebar {
+      width: 200px;
+      background-color: #f9ebd2;
+      /* 薄いチェック柄 */
+      background-image: 
+        linear-gradient(#f0d9b5 1px, transparent 1px),
+        linear-gradient(90deg, #f0d9b5 1px, transparent 1px);
+      background-size: 20px 20px;
+      padding: 15px;
+      border-right: 3px double #b59a72;
+      box-sizing: border-box;
+      flex-shrink: 0;
     }
-    hr {
-      border: 0;
-      border-top: 2px inset #ffffff;
-    }
-    .badge {
-      display: inline-block;
-      background: #ff00ff;
-      color: #ffffff;
+
+    .sidebar-title {
       font-weight: bold;
-      padding: 2px 6px;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+
+    .menu-list li {
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+
+    /* 菱形マーク（◆） */
+    .diamond {
+      color: #e67e22;
+      margin-right: 4px;
+    }
+
+    /* リンクの色と下線 */
+    a {
+      color: #0000ee;
+      text-decoration: underline;
+    }
+    a:hover {
+      color: #ff6600;
+    }
+
+    /* New! の文字 */
+    .new-badge {
+      color: #ff4500;
+      font-weight: bold;
+      font-style: italic;
       font-size: 12px;
+    }
+
+    /* 工事中の文字 */
+    .wip {
+      color: #888888;
+      font-size: 12px;
+    }
+
+    /* 左下のボタン風リンク */
+    .side-btn {
+      display: block;
+      text-align: center;
+      background-color: #ffffff;
+      border: 2px solid #5588cc;
+      padding: 5px;
+      margin: 10px 0;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    /* --- 右側のメインエリア --- */
+    .main {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* 一番上の大きなタイトル */
+    .site-title {
+      font-size: 36px;
+      font-weight: bold;
+      color: #003344;
+      text-shadow: 2px 2px 0px #ffffff, -1px -1px 0px #ffffff;
+      margin: 10px 0;
+    }
+
+    /* 歓迎メッセージ */
+    .welcome-text {
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    /* 予告の枠 */
+    .notice-box {
+      background-color: #fffde7;
+      border: 2px solid #e6a23c;
+      padding: 8px 15px;
+      max-width: 650px;
+      margin: 0 auto 20px auto;
+      font-size: 13px;
+    }
+    .notice-red {
+      color: #d9381e;
+      font-weight: bold;
+    }
+
+    /* 青緑色の区切り線（無断転載禁止の帯） */
+    .banner-bar {
+      background-color: #16697a;
+      color: #ff4444;
+      font-weight: bold;
+      font-size: 13px;
+      padding: 3px;
+      margin: 15px 0;
+      letter-spacing: 2px;
+    }
+
+    /* アクセスカウンター */
+    .counter-area {
+      margin: 15px 0;
+      font-size: 14px;
+    }
+    .counter-box {
+      display: inline-block;
+      background-color: #002200;
+      color: #33ff33;
+      font-family: "Courier New", monospace;
+      font-size: 20px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      padding: 2px 8px;
+      border: 2px inset #666666;
+    }
+
+    /* 下段（イラストと更新履歴を横並び） */
+    .content-row {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-start;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* イラストの枠 */
+    .top-image-box {
+      flex: 1;
+      min-width: 280px;
+      max-width: 450px;
+      background-color: #77b5cc;
+      border: 3px solid #ffffff;
+      padding: 15px;
+      box-sizing: border-box;
+    }
+    .top-image-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* 右側の更新履歴エリア */
+    .update-area {
+      flex: 1;
+      min-width: 280px;
+      max-width: 400px;
+      text-align: left;
+    }
+
+    .update-log {
+      background-color: #ffffff;
+      border: 2px solid #999999;
+      height: 180px;
+      overflow-y: scroll; /* はみ出たらスクロール */
+      padding: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .update-log ul {
+      padding-left: 18px;
+      margin: 0;
+    }
+
+    .update-log li {
+      margin-bottom: 10px;
+    }
+
+    /* Web拍手ボタン */
+    .clap-area {
+      text-align: center;
+      margin-top: 15px;
+    }
+    .clap-btn {
+      background-color: #ffffff;
+      border: 2px solid #a3c293;
+      color: #d4a017;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 6px 20px;
+      cursor: pointer;
+    }
+    .clap-btn:hover {
+      background-color: #f9fff5;
     }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>★ ようこそ！お茶のホームぺージへ！ ★</h1>
-    <p><span class="badge">NEW!</span> 2026年の年末にサイトオープンしました</p>
-    <hr>
-    <p>以前作成したホームページが私のミスにより大幅更新ができなくなってしまったのでこっちに引っ越ししました！</p>
-    <ul>
-      <li><a href="#about">管理人について</a></li>
-      <li><a href="#links">相互リンク（仮）</a></li>
-    </ul>
-    <h2 id="about">管理人について</h2>
-    <p>年齢...17 携帯電話の機種...XPERIA 1 II　twitter=@_gleentea
-    <p>HTMLとCHATGPTでちまちま作っています。</p>
+
+  <div class="container">
+    <!-- 左側のメニュー -->
+    <aside class="sidebar">
+      <div class="sidebar-title">☽ヤチヨ☾のお部屋</div>
+      <div style="font-size: 12px;">-MENU-</div>
+
+      <ul class="menu-list">
+        <li><span class="diamond">◆</span><a href="#">トップ</a></li>
+        <li><span class="diamond">◆</span><a href="#">ぷろふぃ〜る</a>・<a href="#">100の質問</a></li>
+        <li><span class="diamond">◆</span><a href="#">ぎゃらり〜</a> <span class="new-badge">New</span></li>
+        <li><span class="diamond">◆</span><a href="#">おえかきBBS</a> <span class="new-badge">New</span></li>
+        <li><span class="diamond">◆</span><a href="#">絵茶</a> <span class="wip">工事中</span></li>
+        <li><span class="diamond">◆</span><a href="#">ゲーム置き場</a> <span class="wip">工事中</span></li>
+        <li><span class="diamond">◆</span><a href="#">リンク集</a></li>
+      </ul>
+
+      <a href="#" class="side-btn">☆ケータイ版はこちら☆</a>
+      <a href="#" class="side-btn">配色：☀アマテラス</a>
+      <div style="font-size: 12px; margin-top: 15px;">当サイトはリンクフリー。</div>
+    </aside>
+
+    <!-- 右側のメインコンテンツ -->
+    <main class="main">
+      <!-- タイトル -->
+      <h1 class="site-title">☽ヤチヨ☾のお部屋</h1>
+
+      <!-- 歓迎文 -->
+      <p class="welcome-text">
+        ★★★ようこそ！当サイトは管理人☽ヤチヨ☾が運営する、二次創作を中心としたイラスト交流サイトです★★★
+      </p>
+
+      <!-- 予告の枠 -->
+      <div class="notice-box">
+        <span class="notice-red">★予告★ あす 19:00〜20:00、ヤチヨの分身「ミニヤチヨ」がひろばに遊びにくるよ☆</span>
+        <a href="#">ひろばへ →</a><br>
+        <span style="font-size: 11px;">※AIの自動返信です。</span>
+      </div>
+
+      <!-- 青緑の帯 -->
+      <div class="banner-bar">
+        ★★★ 無断転載・無断複製禁止 ★★★
+      </div>
+
+      <!-- アクセスカウンター -->
+      <div class="counter-area">
+        あなたは <span class="counter-box">301286</span> 番目のお客様です！<br>
+        <span style="font-size: 12px;">キリ番報告は<a href="#">拍手</a>もしくは<a href="#">BBS</a>まで</span>
+      </div>
+
+      <!-- 下段：イラストと更新履歴 -->
+      <div class="content-row">
+        <!-- 左：イラスト枠 -->
+        <div class="top-image-box">
+          <!-- 自分の画像を使う場合は、src="" の中に画像ファイル名（例: top.png）を入れます -->
+          <div style="background: #ffffff; color: #333; padding: 60px 10px; font-weight: bold;">
+            ここにトップイラストが表示されます<br>
+            （<img src="画像名.png"> に変更してください）
+          </div>
+        </div>
+
+        <!-- 右：更新履歴とWeb拍手 -->
+        <div class="update-area">
+          <div class="update-log">
+            <ul>
+              <li>2026年12月28日 ぎゃらり〜に新しいイラストを追加したよ☆ のんびりながめていってね♪</li>
+              <li>2026年12月27日 サイトをリニューアルオープンしました！これからもよろしくね！</li>
+              <li>2026年12月20日 テスト公開を開始しました。</li>
+            </ul>
+          </div>
+
+          <div class="clap-area">
+            <button class="clap-btn" onclick="alert('拍手ありがとう！')">Web拍手</button><br>
+            <span style="font-size: 12px;">★↑応援メッセージなどお待ちしております★</span>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
+
 </body>
 </html>
